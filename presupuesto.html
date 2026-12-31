@@ -86,18 +86,117 @@ header,main,#un{display:none!important}#hoja{display:block}
 <div id="un" hidden><span></span><button id="undo" type="button">Deshacer</button></div>
 <script>{
 const LOGOI='data:image/png;base64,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';
+const has=v=>String(v??'').trim()!=='';
 const F={
 obra:[['num','Presupuesto N°','t'],['fecha','Fecha','d'],['cli','Cliente','t'],['cont','Contacto','t'],['dir','Dirección de la obra','t'],['tra','Trabajo a realizar','a']],
 cond:[['pago','Forma de pago','t'],['plazo','Plazo de ejecución','t'],['valid','Validez de la oferta','t'],['noinc','No incluye','a'],['pie','Aclaración al pie','a'],['ver','Qué ve el cliente','o',['Solo totales','Detalle sin precios','Detalle con precios']]]};
 // Modelo: puesta en marcha de bombas. Sin precios, porque esta página es pública.
 const MOD={m:[['Guardamotor tripolar',2],['Relé de falta y secuencia de fase',1,'3x380 V, riel DIN'],['Presostato para agua',1],['Cable, terminales, prensacables y rótulos',1],['Selladores, convertidor de óxido y esmalte',1],['Piloto LED',2,'22 mm'],['Sello mecánico de bomba',1]],
 t:['Medición de tensión y ubicación de la falla','Revisión del tablero','Aislación y giro de motores','Sellos, válvulas, pérdidas, purga y cebado','Montaje de guardamotores, relé y pilotos','Ajuste de presostatos','Anticorrosivo y pintura','Pruebas de funcionamiento','Informe técnico']};
+// Listas base del catálogo, sin precios: material|datos técnicos
+const BASE={
+"Agua": [
+"Manguera 45 mm x 25 m|Con uniones",
+"Manguera 45 mm x 20 m|Con uniones",
+"Manguera 63,5 mm x 25 m|Con uniones",
+"Válvula teatro 45 mm|Bronce",
+"Válvula teatro 63,5 mm|Bronce",
+"Lanza 45 mm|Chorro y niebla",
+"Lanza 63,5 mm|Chorro y niebla",
+"Gabinete para hidrante|Chapa, con puerta de vidrio",
+"Vidrio para gabinete|Según medida",
+"Llave de ajustar uniones|45 y 63,5 mm",
+"Boca de impulsión 63,5 mm|Con tapa y cadena",
+"Caño de acero 1 pulgada|Schedule 40, por metro",
+"Caño de acero 1 1/4 pulgadas|Schedule 40, por metro",
+"Caño de acero 1 1/2 pulgadas|Schedule 40, por metro",
+"Caño de acero 2 pulgadas|Schedule 40, por metro",
+"Caño de acero 2 1/2 pulgadas|Schedule 40, por metro",
+"Caño de acero 3 pulgadas|Schedule 40, por metro",
+"Caño de acero 4 pulgadas|Schedule 40, por metro",
+"Codo 90° 2 1/2 pulgadas|Acero",
+"Te 2 1/2 pulgadas|Acero",
+"Codo 90° 4 pulgadas|Acero",
+"Te 4 pulgadas|Acero",
+"Acople ranurado 2 1/2 pulgadas|Con junta",
+"Acople ranurado 4 pulgadas|Con junta",
+"Soporte para caño 2 1/2 pulgadas|Con varilla y anclaje",
+"Soporte para caño 4 pulgadas|Con varilla y anclaje",
+"Válvula esférica 1 pulgada|Bronce",
+"Válvula esférica 2 pulgadas|Bronce",
+"Válvula mariposa 2 1/2 pulgadas|Con indicador de posición",
+"Válvula mariposa 4 pulgadas|Con indicador de posición",
+"Válvula de retención 2 pulgadas|A clapeta",
+"Válvula de retención 2 1/2 pulgadas|A clapeta",
+"Válvula de retención 4 pulgadas|A clapeta",
+"Presostato para agua|Rango según la bomba",
+"Manómetro 0 a 14 kg/cm²|Con glicerina",
+"Tanque hidroneumático|Capacidad según la bomba jockey",
+"Sello mecánico de bomba|Según modelo de bomba",
+"Rodamientos de motor, juego|Según chapa del motor",
+"Rociador colgante 1/2 pulgadas|68 °C, K 80",
+"Rociador montante 1/2 pulgadas|68 °C, K 80",
+"Rociador de pared 1/2 pulgadas|68 °C, K 80",
+"Roseta para rociador|1/2 pulgadas",
+"Detector de flujo 2 1/2 pulgadas|Tipo paleta",
+"Detector de flujo 4 pulgadas|Tipo paleta",
+"Válvula de prueba y drenaje|1 pulgada"
+],
+"Detección": [
+"Detector de humo convencional|Fotoeléctrico, con base",
+"Detector de humo direccionable|Compatible con la central",
+"Detector de temperatura convencional|Con base",
+"Pulsador manual de alarma|Compatible con la central",
+"Sirena con luz|24 V",
+"Central convencional 4 zonas|Con fuente",
+"Central convencional 8 zonas|Con fuente",
+"Batería 12 V 7 Ah|Gel, para central",
+"Módulo de monitoreo|Compatible con la central",
+"Cable para detección 2x1 mm²|Por metro",
+"Cable para detección 2x1,5 mm²|Por metro",
+"Detector de temperatura direccionable|Compatible con la central",
+"Detector combinado de humo y temperatura|Compatible con la central",
+"Detector lineal de humo|Por haz, con reflector",
+"Detector de humo para conducto|Con tubo de muestreo",
+"Detector de gas|Gas natural o monóxido, según sector",
+"Central direccionable 1 lazo|Con fuente",
+"Central direccionable 2 lazos|Con fuente",
+"Módulo de control|Compatible con la central",
+"Módulo aislador de lazo|Compatible con la central",
+"Fuente auxiliar 24 V|Con cargador de baterías",
+"Batería 12 V 18 Ah|Gel, para central",
+"Indicador remoto de acción|Luz LED",
+"Caño y cajas para detección|Por metro, según recorrido"
+],
+"Eléctrico y varios": [
+"Guardamotor 4 a 6,3 A|Tripolar",
+"Guardamotor 6 a 10 A|Tripolar",
+"Guardamotor 9 a 14 A|Tripolar",
+"Contactor 12 A|Tripolar, bobina según comando",
+"Contactor 25 A|Tripolar, bobina según comando",
+"Relé de falta y secuencia de fase|3x380 V, riel DIN",
+"Térmica tripolar C16|Riel DIN",
+"Térmica tripolar C25|Riel DIN",
+"Térmica bipolar C16|Riel DIN",
+"Llave selectora manual-0-automático|3 posiciones, 22 mm",
+"Piloto LED|22 mm",
+"Cable, terminales, prensacables y rótulos|Global",
+"Selladores, convertidor de óxido y esmalte|Global",
+"Esmalte rojo|Por litro",
+"Convertidor de óxido|Por litro",
+"Sellador de roscas|Por unidad",
+"Cartel de señalización de hidrante|Según normativa"
+]
+},LS=Object.keys(BASE),OT=LS[2];
+const base1=l=>BASE[l].map(a=>{const [d,e]=a.split('|');return{d,e,r:l}});
+const lista0=t=>/detec/i.test(t)?LS[1]:/agua|hidr|cañer|v[áa]lvul|bomba|rociad/i.test(t)?LS[0]:has(t)?OT:'';
+const adivina=d=>LS.find(l=>BASE[l].some(a=>a.split('|')[0].toLowerCase()===String(d||'').trim().toLowerCase()));
 const KEY='pyrosafe-presupuestos-1',$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const hoy=()=>{const d=new Date,p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const nuevo=p=>({id:uid(),v:{fecha:hoy(),iva:'Precio sin IVA',ver:'Detalle sin precios',pie:'PyroSafe, sociedad en formación.',...(p?Object.fromEntries(['vh','rec','iva','ver','pie','pago','plazo','valid'].filter(k=>k in p.v).map(k=>[k,p.v[k]])):{})},m:[{}],t:[{}]});
 let D,gone=null,tm,okSave=true,open=new Set([0,1,2]);
-const cur=()=>D.l.find(x=>x.id===D.c)||D.l[0],has=v=>String(v??'').trim()!=='';
+const cur=()=>D.l.find(x=>x.id===D.c)||D.l[0];
 // 1.500 = mil quinientos; 1,5 y 1.5 = uno y medio
 const num=s=>{s=String(s??'').replace(/[\s$%]/g,'');if(!s)return 0;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return /^\d*\.?\d+$|^\d+\.$/.test(s)?Number(s):NaN};
 const $$=n=>'$ '+Math.round(n).toLocaleString('es-AR'),fd=s=>(s||'').split('-').reverse().join('/');
@@ -130,16 +229,16 @@ const flds=(l,v)=>`<div class="g">${l.map(f=>f[2]==='o'?op(f[0],f[1],f[3],v[f[0]
 const row=(k,i,a,l1,l2,q,c)=>`<div class="row"><div class="w">${inp(k+i+'-d',l1,a.d,k==='m'?'l':'t')}<button type="button" data-rm="${k}${i}" aria-label="Quitar ${l1.toLowerCase()} ${i+1}">Quitar</button></div>${k==='m'?inp(k+i+'-e','Datos técnicos',a.e,'t',1):''}${inp(k+i+'-'+q,l2,a[q],'n')}${inp(k+i+'-'+c,k==='m'?'Costo unitario $':'Valor hora $',a[c],'n')}<strong id="s${k}${i}"></strong></div>`;
 function draw(){const x=cur(),v=x.v,sec=(i,t,h)=>`<details data-i="${i}"${open.has(i)?' open':''}><summary><b>${t}</b><span id="n${i}"></span></summary>${h}</details>`;
  $('f').innerHTML=sec(0,'Obra',flds(F.obra,v))
- +sec(1,'Materiales',x.m.map((a,i)=>row('m',i,a,'Material','Cantidad','q','c')).join('')+`<div class="two"><button type="button" data-add="m">Agregar material</button><button type="button" id="tok">Guardar estos en mi catálogo</button></div><div class="g">${inp('rec','Recargo sobre materiales (%)',v.rec,'n',1)}</div>`)
+ +sec(1,'Materiales',`<div class="kfs" role="group" aria-label="Lista"><span class="lab">Elegir materiales de la lista</span><div class="op" style="margin-bottom:16px">${['Todas',...LS].map(z=>`<button type="button" data-kf="${z}" aria-pressed="${z===kf}">${z}</button>`).join('')}</div></div>`+x.m.map((a,i)=>row('m',i,a,'Material','Cantidad','q','c')).join('')+`<div class="two"><button type="button" data-add="m">Agregar material</button><button type="button" id="tok">Guardar estos en mi catálogo</button></div><div class="g">${inp('rec','Recargo sobre materiales (%)',v.rec,'n',1)}</div>`)
  +sec(2,'Mano de obra',`<div class="g">${inp('vh','Valor hora general $',v.vh,'n')}${inp('via','Traslados y viáticos $',v.via,'n')}</div><p class="hint">En cada tarea, deje vacío el valor hora para usar el general.</p>`+x.t.map((a,i)=>row('t',i,a,'Tarea','Horas','h','p')).join('')+`<div class="two"><button type="button" data-add="t">Agregar tarea</button></div>`)
  +sec(3,'IVA y condiciones',`<div class="g">${op('iva','IVA',['Precio sin IVA','Sumar 21%','Sumar 10,5%','No aclarar'],v.iva)}</div>`+flds(F.cond,v))
- +sec(4,'Mi catálogo',`<p class="hint" style="margin-top:0">Al escribir un material en el presupuesto, elíjalo de la lista y se completan los datos técnicos y el costo.</p><div class="g"><label for="kq" class="w">Buscar en el catálogo<input id="kq" type="search" value="${esc(kq)}"></label></div><div id="kl"></div><div class="two" style="margin-top:14px"><button type="button" id="kadd">Agregar al catálogo</button><button type="button" id="kcp">Copiar catálogo</button></div><div class="g"><label for="kp" class="w">Pegar una lista desde Excel<textarea id="kp" placeholder="Material, datos técnicos, costo y proveedor, en ese orden de columnas"></textarea></label><div class="w"><button type="button" id="kimp">Sumar la lista al catálogo</button></div></div>`)
+ +sec(4,'Mi catálogo',`<p class="hint" style="margin-top:0">Al escribir un material en el presupuesto, elíjalo de la lista y se completan los datos técnicos y el costo.</p><div class="two">${LS.map(z=>`<button type="button" data-base="${z}">Cargar lista base: ${z.toLowerCase()}</button>`).join('')}</div>${`<div class="kfs" role="group" aria-label="Lista"><span class="lab">Ver la lista</span><div class="op" style="margin-bottom:16px">${['Todas',...LS].map(z=>`<button type="button" data-kf="${z}" aria-pressed="${z===kf}">${z}</button>`).join('')}</div></div>`}<div class="g"><label for="kq" class="w">Buscar en el catálogo<input id="kq" type="search" value="${esc(kq)}"></label></div><div id="kl"></div><div class="two" style="margin-top:14px"><button type="button" id="kadd">Agregar al catálogo</button><button type="button" id="kcp">Copiar catálogo</button></div><div class="g"><label for="kp" class="w">Pegar una lista desde Excel o de un proveedor<textarea id="kp" placeholder="Material, datos técnicos, costo, proveedor y lista (agua, detección o eléctrico), en ese orden de columnas"></textarea></label><div class="w"><button type="button" id="kimp">Sumar la lista al catálogo</button></div></div>`)
  +`<div class="two" style="margin-top:20px"><button type="button" id="mod">Cargar modelo: puesta en marcha de bombas</button></div>`+'<datalist id="lk"></datalist>';kdraw();upd()}
-let kq='';const kfind=d=>D.k.find(z=>(z.d||'').trim().toLowerCase()===String(d||'').trim().toLowerCase()&&has(z.d));
-function kopts(){$('lk').innerHTML=D.k.filter(z=>has(z.d)).map(z=>`<option value="${esc(z.d)}">${esc([z.e,has(z.c)?'$ '+z.c:''].filter(Boolean).join(', '))}</option>`).join('')}
-function kdraw(){const q=kq.trim().toLowerCase(),l=D.k.map((z,i)=>[z,i]).filter(([z])=>!q||[z.d,z.e,z.v].join(' ').toLowerCase().includes(q)),n=l.length;
- $('kl').innerHTML=l.slice(0,40).map(([z,i])=>`<div class="kr">${inp('k'+i+'-d','Material',z.d,'t',1)}${inp('k'+i+'-e','Datos técnicos',z.e,'t',1)}${inp('k'+i+'-c','Costo unitario $',z.c,'n')}${inp('k'+i+'-v','Proveedor o código',z.v,'t')}<div class="w"><button type="button" data-rk="${i}">Quitar del catálogo</button></div></div>`).join('')+(n>40?`<p class="note">Se muestran 40 de ${n}. Use el buscador para ver el resto.</p>`:n?'':'<p class="note">No hay materiales con ese texto.</p>');$('n4').textContent=D.k.length+' materiales';kopts()}
-function kput(l){let a=0,u=0;for(const z of l){if(!has(z.d))continue;const o=kfind(z.d);if(o){u++;for(const k of ['e','c','v'])if(has(z[k]))o[k]=z[k]}else{a++;D.k.push(z)}}return `Catálogo: ${a} nuevos, ${u} actualizados`}
+let kq='',kf='Todas';const kfind=d=>D.k.find(z=>(z.d||'').trim().toLowerCase()===String(d||'').trim().toLowerCase()&&has(z.d));
+function kopts(){$('lk').innerHTML=D.k.filter(z=>has(z.d)&&(kf==='Todas'||z.r===kf)).map(z=>`<option value="${esc(z.d)}">${esc([z.e,has(z.c)?'$ '+z.c:''].filter(Boolean).join(', '))}</option>`).join('')}
+function kdraw(){const q=kq.trim().toLowerCase(),l=D.k.map((z,i)=>[z,i]).filter(([z])=>(kf==='Todas'||z.r===kf)&&(!q||[z.d,z.e,z.v].join(' ').toLowerCase().includes(q))),n=l.length;
+ $('kl').innerHTML=l.slice(0,40).map(([z,i])=>`<div class="kr">${inp('k'+i+'-d','Material',z.d,'t',1)}${inp('k'+i+'-e','Datos técnicos',z.e,'t',1)}${inp('k'+i+'-c','Costo unitario $',z.c,'n')}${inp('k'+i+'-v','Proveedor o código',z.v,'t')}<label for="k${i}-r">Lista<select id="k${i}-r" data-k="k${i}-r">${LS.map(o=>`<option${o===z.r?' selected':''}>${o}</option>`).join('')}</select></label><div><button type="button" data-rk="${i}">Quitar del catálogo</button></div></div>`).join('')+(n>40?`<p class="note">Se muestran 40 de ${n}. Use el buscador para ver el resto.</p>`:n?'':'<p class="note">No hay materiales en esta lista con ese texto.</p>');$('n4').textContent=D.k.length+' materiales';kopts()}
+function kput(l){let a=0,u=0;for(const z of l){if(!has(z.d))continue;const o=kfind(z.d);if(o){u++;for(const k of ['e','c','v','r'])if(has(z[k]))o[k]=z[k]}else{a++;D.k.push({...z,r:z.r||adivina(z.d)||(kf==='Todas'?OT:kf)})}}return `Catálogo: ${a} nuevos, ${u} actualizados`}
 const kundo=(o,t)=>undo(t,()=>{D.k=o}),kcopy=()=>JSON.parse(JSON.stringify(D.k));
 function lista(){$('sel').innerHTML=D.l.map(x=>`<option value="${esc(x.id)}"${x===cur()?' selected':''}>${esc(name(x))}</option>`).join('')}
 function upd(){const x=cur(),c=calc(x),t=texto(x,c);
@@ -153,7 +252,7 @@ function set(k,v){const m=/^([mtk])(\d+)-(\w)$/.exec(k),x=cur();(m?(m[1]==='k'?D
 const all=()=>{lista();draw()};
 function undo(t,fn){gone=fn;$('un').firstElementChild.textContent=t;$('un').hidden=false;clearTimeout(tm);tm=setTimeout(()=>{gone=null;$('un').hidden=true},10000)}
 let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-D=s&&Array.isArray(s.l)&&s.l.length?s:{l:[nuevo()]};if(!D.l.some(x=>x.id===D.c))D.c=D.l[0].id;if(!Array.isArray(D.k))D.k=MOD.m.map(a=>({d:a[0],e:a[2]||''}));all();
+D=s&&Array.isArray(s.l)&&s.l.length?s:{l:[nuevo()]};if(!D.l.some(x=>x.id===D.c))D.c=D.l[0].id;if(!Array.isArray(D.k))D.k=MOD.m.map(a=>({d:a[0],e:a[2]||''}));for(const z of D.k)if(!z.r)z.r=adivina(z.d)||(/presostato|bomba/i.test(z.d)?LS[0]:OT);all();
 const f=$('f');
 f.addEventListener('submit',e=>e.preventDefault());
 f.addEventListener('input',e=>{const k=e.target.dataset.k;if(e.target.id==='kq'){kq=e.target.value;kdraw();return}if(!k)return;set(k,e.target.value);
@@ -164,11 +263,13 @@ f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
  else if(b.dataset.add){const k=b.dataset.add;x[k].push({});draw();$(k+(x[k].length-1)+'-d').focus()}
  else if(b.dataset.rm){const k=b.dataset.rm[0],i=+b.dataset.rm.slice(1),o=x[k].splice(i,1)[0];if(!x[k].length)x[k].push({});undo(k==='m'?'Material quitado':'Tarea quitada',()=>x[k].splice(i,0,o));draw()}
  else if(b.id==='tok'){const o=kcopy();kundo(o,kput(x.m.map(a=>({d:a.d,e:a.e,c:a.c}))));kdraw();upd()}
- else if(b.id==='kadd'){kq='';$('kq').value='';D.k.unshift({});kdraw();upd();$('k0-d').focus()}
+ else if(b.dataset.kf){kf=b.dataset.kf;for(const z of f.querySelectorAll('[data-kf]'))z.setAttribute('aria-pressed',z.dataset.kf===kf);kdraw()}
+ else if(b.dataset.base){const o=kcopy(),l=base1(b.dataset.base).filter(z=>!kfind(z.d));D.k.push(...l);kundo(o,l.length?`${b.dataset.base}: ${l.length} materiales sumados`:'Esa lista ya estaba cargada');kdraw();upd()}
+ else if(b.id==='kadd'){kq='';$('kq').value='';D.k.unshift({r:kf==='Todas'?LS[0]:kf});kdraw();upd();$('k0-d').focus()}
  else if(b.dataset.rk){const o=kcopy();D.k.splice(+b.dataset.rk,1);kundo(o,'Quitado del catálogo');kdraw();upd()}
- else if(b.id==='kcp'){const t=D.k.map(z=>[z.d,z.e,z.c,z.v].map(q=>String(q??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiado: péguelo en Excel'},()=>{$('kp').value=t;$('kp').select()})}
+ else if(b.id==='kcp'){const t=D.k.map(z=>[z.d,z.e,z.c,z.v,z.r].map(q=>String(q??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiado: péguelo en Excel'},()=>{$('kp').value=t;$('kp').select()})}
  else if(b.id==='kimp'){const l=$('kp').value.split(/\r?\n/).filter(has).map(q=>q.split(q.includes('\t')?'\t':';').map(w=>w.trim()));if(l.length&&/^(material|descripci|producto|art[ií]culo)/i.test(l[0][0]))l.shift();if(!l.length){$('kp').focus();return}
-  const o=kcopy(),t=kput(l.map(q=>({d:q[0],e:q[1]||'',c:(q[2]||'').replace(/[$\s]/g,''),v:q[3]||''})));$('kp').value='';kundo(o,t);kdraw();upd()}
+  const o=kcopy(),t=kput(l.map(q=>({d:q[0],e:q[1]||'',c:(q[2]||'').replace(/[$\s]/g,''),v:q[3]||'',r:lista0(q[4]||'')})));$('kp').value='';kundo(o,t);kdraw();upd()}
  else if(b.id==='mod'){const m=x.m,t=x.t,l=a=>Object.values(a).some(has);x.m=[...m.filter(l),...MOD.m.map(a=>{const z=kfind(a[0])||{};return{d:a[0],q:String(a[1]),e:z.e||a[2]||'',c:z.c||''}})];x.t=[...t.filter(l),...MOD.t.map(d=>({d}))];undo('Modelo cargado, sin precios',()=>{x.m=m;x.t=t});draw();f.scrollIntoView()}});
 $('sel').addEventListener('change',e=>{D.c=e.target.value;all()});
 const add=n=>{D.l.unshift(n);D.c=n.id;open=new Set([0,1,2]);all();$('cli').focus()};
