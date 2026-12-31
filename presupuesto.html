@@ -89,7 +89,7 @@ const LOGOI='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJwAAADcCAMAAACyPjgTA
 const has=v=>String(v??'').trim()!=='';
 const F={
 obra:[['num','Presupuesto N°','t'],['fecha','Fecha','d'],['cli','Cliente','t'],['cont','Contacto','t'],['dir','Dirección de la obra','t'],['tra','Trabajo a realizar','a']],
-cond:[['pago','Forma de pago','t'],['plazo','Plazo de ejecución','t'],['valid','Validez de la oferta','t'],['noinc','No incluye','a'],['pie','Aclaración al pie','a'],['ver','Qué ve el cliente','o',['Solo totales','Detalle sin precios','Detalle con precios']]]};
+cond:[['emp','Nombre de la empresa','t'],['pago','Forma de pago','t'],['plazo','Plazo de ejecución','t'],['valid','Validez de la oferta','t'],['noinc','No incluye','a'],['pie','Aclaración al pie','a'],['ver','Qué ve el cliente','o',['Solo totales','Detalle sin precios','Detalle con precios']]]};
 // Modelo: puesta en marcha de bombas. Sin precios, porque esta página es pública.
 const MOD={m:[['Guardamotor tripolar',2],['Relé de falta y secuencia de fase',1,'3x380 V, riel DIN'],['Presostato para agua',1],['Cable, terminales, prensacables y rótulos',1],['Selladores, convertidor de óxido y esmalte',1],['Piloto LED',2,'22 mm'],['Sello mecánico de bomba',1]],
 t:['Medición de tensión y ubicación de la falla','Revisión del tablero','Aislación y giro de motores','Sellos, válvulas, pérdidas, purga y cebado','Montaje de guardamotores, relé y pilotos','Ajuste de presostatos','Anticorrosivo y pintura','Pruebas de funcionamiento','Informe técnico']};
@@ -193,8 +193,9 @@ const lista0=t=>/detec/i.test(t)?LS[1]:/agua|hidr|cañer|v[áa]lvul|bomba|rociad
 const adivina=d=>LS.find(l=>BASE[l].some(a=>a.split('|')[0].toLowerCase()===String(d||'').trim().toLowerCase()));
 const KEY='pyrosafe-presupuestos-1',$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const hoy=()=>{const d=new Date,p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
+const EMP='PyroSafe S.R.L. (en formación)';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const nuevo=p=>({id:uid(),v:{fecha:hoy(),iva:'Precio sin IVA',ver:'Detalle sin precios',pie:'PyroSafe, sociedad en formación.',...(p?Object.fromEntries(['vh','rec','iva','ver','pie','pago','plazo','valid'].filter(k=>k in p.v).map(k=>[k,p.v[k]])):{})},m:[{}],t:[{}]});
+const nuevo=p=>({id:uid(),v:{fecha:hoy(),iva:'Precio sin IVA',ver:'Detalle sin precios',pie:'',emp:EMP,...(p?Object.fromEntries(['vh','rec','iva','ver','pie','emp','pago','plazo','valid'].filter(k=>k in p.v).map(k=>[k,p.v[k]])):{})},m:[{}],t:[{}]});
 let D,gone=null,tm,okSave=true,open=new Set([0,1,2]);
 const cur=()=>D.l.find(x=>x.id===D.c)||D.l[0];
 // 1.500 = mil quinientos; 1,5 y 1.5 = uno y medio
@@ -214,18 +215,18 @@ function avisos(x,c){const A=[],v=x.v,bad=[...x.m.flatMap(a=>[a.q,a.c]),...x.t.f
 // filas del presupuesto que ve el cliente: [título, [[texto, importe]]]
 function partes(x,c){const v=x.v,q=v.ver==='Detalle con precios',P=[];if(v.ver!=='Solo totales'){const m=c.m.filter(a=>has(a.d)).map(a=>[a.d+(has(a.q)&&a.q!=='1'?` (${a.q})`:''),q?a.p:null]),t=c.t.filter(a=>has(a.d)).map(a=>[a.d,q?a.p:null]);if(q&&c.via)t.push(['Traslados y viáticos',c.via]);if(t.length)P.push(['Trabajos',t]);if(m.length)P.push(['Materiales',m])}
  const T=[];if(c.pm)T.push(['Materiales',c.pm]);if(c.mo+c.via)T.push([c.via?'Mano de obra y traslados':'Mano de obra',c.mo+c.via]);if(c.al){T.push(['Subtotal',c.net],[`IVA ${c.al===.21?'21':'10,5'}%`,c.iva])}
- return{P,T,L:c.al?'Total con IVA':'Total',nota:c.al||v.iva==='No aclarar'?'':'Los importes no incluyen IVA.',C:F.cond.filter(f=>f[2]!=='o'&&f[0]!=='pie'&&has(v[f[0]])).map(f=>[f[1],v[f[0]].trim()])}}
-function texto(x,c){const v=x.v,p=partes(x,c),L=[`*PyroSafe: presupuesto${has(v.num)?' N° '+v.num:''}*`];
+ return{P,T,L:c.al?'Total con IVA':'Total',nota:c.al||v.iva==='No aclarar'?'':'Los importes no incluyen IVA.',C:F.cond.filter(f=>f[2]!=='o'&&f[0]!=='pie'&&f[0]!=='emp'&&has(v[f[0]])).map(f=>[f[1],v[f[0]].trim()])}}
+function texto(x,c){const v=x.v,p=partes(x,c),L=[`*${has(v.emp)?v.emp.trim():'PyroSafe'}: presupuesto${has(v.num)?' N° '+v.num:''}*`];
  for(const [k,t] of [['fecha','Fecha'],['cli','Cliente'],['cont','Contacto'],['dir','Obra']])if(has(v[k]))L.push(`${t}: ${k==='fecha'?fd(v[k]):v[k].trim()}`);
  if(has(v.tra))L.push('',v.tra.trim());
  for(const [t,l] of p.P)L.push('',`*${t}*`,...l.map(a=>'- '+a[0]+(a[1]===null?'':': '+(a[1]?$$(a[1]):'a confirmar'))));
  L.push('','*Importes*',...p.T.map(a=>`${a[0]}: ${$$(a[1])}`),`*${p.L}: ${$$(c.tot)}*`);if(p.nota)L.push(p.nota);
  if(p.C.length)L.push('','*Condiciones*',...p.C.map(a=>`${a[0]}: ${a[1]}`));if(has(v.pie))L.push('',v.pie.trim());return L.join('\n')}
 function hoja(x,c){const v=x.v,p=partes(x,c),tr=l=>l.map(a=>`<tr><td>${esc(a[0])}</td><td>${a[1]===null?'':a[1]?$$(a[1]):'a confirmar'}</td></tr>`).join('');
- return `<div class="cab"><img src="${LOGOI}" alt=""><div><h1>PyroSafe</h1><p>Sistemas contra incendio</p></div><p>WhatsApp +54 9 11 3797-5240\nalpenz.co@gmail.com</p></div><h2>Presupuesto${has(v.num)?' N° '+esc(v.num):''}</h2>`+[['fecha','Fecha'],['cli','Cliente'],['cont','Contacto'],['dir','Obra']].filter(k=>has(v[k[0]])).map(k=>`<p><b>${k[1]}:</b> ${esc(k[0]==='fecha'?fd(v.fecha):v[k[0]])}</p>`).join('')+(has(v.tra)?`<h2>Trabajo a realizar</h2><p>${esc(v.tra.trim())}</p>`:'')+p.P.map(([t,l])=>`<h2>${t}</h2><table>${tr(l)}</table>`).join('')+`<h2>Importes</h2><table>${tr(p.T)}<tr class="tot"><td>${p.L}</td><td>${$$(c.tot)}</td></tr></table><p>${p.nota}</p>`+(p.C.length?'<h2>Condiciones</h2>'+p.C.map(a=>`<p><b>${a[0]}:</b> ${esc(a[1])}</p>`).join(''):'')+(has(v.pie)?`<p style="margin-top:14px">${esc(v.pie.trim())}</p>`:'')}
+ return `<div class="cab"><img src="${LOGOI}" alt=""><div><h1>PyroSafe</h1><p>${has(v.emp)?esc(v.emp.trim()):'Sistemas contra incendio'}</p></div><p>WhatsApp +54 9 11 3797-5240\nalpenz.co@gmail.com</p></div><h2>Presupuesto${has(v.num)?' N° '+esc(v.num):''}</h2>`+[['fecha','Fecha'],['cli','Cliente'],['cont','Contacto'],['dir','Obra']].filter(k=>has(v[k[0]])).map(k=>`<p><b>${k[1]}:</b> ${esc(k[0]==='fecha'?fd(v.fecha):v[k[0]])}</p>`).join('')+(has(v.tra)?`<h2>Trabajo a realizar</h2><p>${esc(v.tra.trim())}</p>`:'')+p.P.map(([t,l])=>`<h2>${t}</h2><table>${tr(l)}</table>`).join('')+`<h2>Importes</h2><table>${tr(p.T)}<tr class="tot"><td>${p.L}</td><td>${$$(c.tot)}</td></tr></table><p>${p.nota}</p>`+(p.C.length?'<h2>Condiciones</h2>'+p.C.map(a=>`<p><b>${a[0]}:</b> ${esc(a[1])}</p>`).join(''):'')+(has(v.pie)?`<p style="margin-top:14px">${esc(v.pie.trim())}</p>`:'')}
 const inp=(k,l,v,ty,w)=>ty==='o4'?'':`<label for="${k}"${w?' class="w"':''}>${l}${ty==='a'?`<textarea id="${k}" data-k="${k}">${esc(v)}</textarea>`:`<input id="${k}" data-k="${k}" value="${esc(v)}" ${ty==='d'?'type="date"':ty==='n'?'inputmode="decimal"':ty==='l'?'type="text" list="lk"':'type="text"'}>`}</label>`;
 const op=(k,l,o,v)=>`<div class="w" role="group" aria-label="${l}"><span class="lab">${l}</span><div class="op">${o.map(z=>`<button type="button" data-o="${k}" data-v="${z}" aria-pressed="${v===z}">${z}</button>`).join('')}</div></div>`;
-const flds=(l,v)=>`<div class="g">${l.map(f=>f[2]==='o'?op(f[0],f[1],f[3],v[f[0]]):inp(f[0],f[1],v[f[0]],f[2],f[2]==='a'||f[0]==='cli'||f[0]==='dir')).join('')}</div>`;
+const flds=(l,v)=>`<div class="g">${l.map(f=>f[2]==='o'?op(f[0],f[1],f[3],v[f[0]]):inp(f[0],f[1],v[f[0]],f[2],f[2]==='a'||/^(cli|dir|emp)$/.test(f[0]))).join('')}</div>`;
 const row=(k,i,a,l1,l2,q,c)=>`<div class="row"><div class="w">${inp(k+i+'-d',l1,a.d,k==='m'?'l':'t')}<button type="button" data-rm="${k}${i}" aria-label="Quitar ${l1.toLowerCase()} ${i+1}">Quitar</button></div>${k==='m'?inp(k+i+'-e','Datos técnicos',a.e,'t',1):''}${inp(k+i+'-'+q,l2,a[q],'n')}${inp(k+i+'-'+c,k==='m'?'Costo unitario $':'Valor hora $',a[c],'n')}<strong id="s${k}${i}"></strong></div>`;
 function draw(){const x=cur(),v=x.v,sec=(i,t,h)=>`<details data-i="${i}"${open.has(i)?' open':''}><summary><b>${t}</b><span id="n${i}"></span></summary>${h}</details>`;
  $('f').innerHTML=sec(0,'Obra',flds(F.obra,v))
@@ -252,7 +253,7 @@ function set(k,v){const m=/^([mtk])(\d+)-(\w)$/.exec(k),x=cur();(m?(m[1]==='k'?D
 const all=()=>{lista();draw()};
 function undo(t,fn){gone=fn;$('un').firstElementChild.textContent=t;$('un').hidden=false;clearTimeout(tm);tm=setTimeout(()=>{gone=null;$('un').hidden=true},10000)}
 let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-D=s&&Array.isArray(s.l)&&s.l.length?s:{l:[nuevo()]};if(!D.l.some(x=>x.id===D.c))D.c=D.l[0].id;if(!Array.isArray(D.k))D.k=MOD.m.map(a=>({d:a[0],e:a[2]||''}));for(const z of D.k)if(!z.r)z.r=adivina(z.d)||(/presostato|bomba/i.test(z.d)?LS[0]:OT);all();
+D=s&&Array.isArray(s.l)&&s.l.length?s:{l:[nuevo()]};if(!D.l.some(x=>x.id===D.c))D.c=D.l[0].id;if(!Array.isArray(D.k))D.k=MOD.m.map(a=>({d:a[0],e:a[2]||''}));for(const x of D.l){if(!('emp' in x.v))x.v.emp=EMP;if(x.v.pie==='PyroSafe, sociedad en formación.')x.v.pie=''}for(const z of D.k)if(!z.r)z.r=adivina(z.d)||(/presostato|bomba/i.test(z.d)?LS[0]:OT);all();
 const f=$('f');
 f.addEventListener('submit',e=>e.preventDefault());
 f.addEventListener('input',e=>{const k=e.target.dataset.k;if(e.target.id==='kq'){kq=e.target.value;kdraw();return}if(!k)return;set(k,e.target.value);
